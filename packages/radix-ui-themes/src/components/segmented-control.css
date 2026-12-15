@@ -118,7 +118,7 @@
 
   :where(.rt-SegmentedControlItem:first-child) &,
   :where(.rt-SegmentedControlItem:where([data-state='on'], :focus-visible)) &,
-  :where(.rt-SegmentedControlItem:where([data-state='on'], :focus-visible)) + * & {
+  :where(.rt-SegmentedControlItem:where([data-state='on'], :focus-visible)) + :where(.rt-SegmentedControlItem) > & {
     opacity: 0;
     transition-timing-function: ease-in;
   }
