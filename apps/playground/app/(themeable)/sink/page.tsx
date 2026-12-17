@@ -27,6 +27,7 @@ import LinkPage from './link/page';
 import MixedNestedThemesTestPage from './mixed-nested-themes-test/page';
 import NestedAppearancesTestPage from './nested-appearances-test/page';
 import NestedColorsTestPage from './nested-colors-test/page';
+import PaginationPage from './pagination/page';
 import PlaygroundPage from './playground/page';
 import PopoverPage from './popover/page';
 import ProgressPage from './progress/page';
@@ -149,6 +150,8 @@ export default function Sink() {
         <TabNavPage />
         <Separator size="4" />
         <TabsPage />
+        <Separator size="4" />
+        <PaginationPage />
         <Separator size="4" />
         <AspectRatioPage />
         <Separator size="4" />

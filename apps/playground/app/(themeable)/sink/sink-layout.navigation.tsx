@@ -48,6 +48,7 @@ const NAV_ITEMS = [
   { label: 'Mixed Nested Themes Test', href: 'mixed-nested-themes-test' },
   { label: 'Nested Appearances Test', href: 'nested-appearances-test' },
   { label: 'Nested Colors Test', href: 'nested-colors-test' },
+  { label: 'Pagination', href: 'pagination' },
   { label: 'Playground', href: 'playground' },
   { label: 'Popover', href: 'popover' },
   { label: 'Progress', href: 'progress' },

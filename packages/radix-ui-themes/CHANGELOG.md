@@ -1176,3 +1176,5 @@ This update is all about tokens!
 ## 0.0.1
 
 - Isolate resets
+
+- Add responsive, customizable `Pagination` component (`Root`, `List`, `Item`, `Pages`, `Ellipsis`, `First`, `Previous`, `Next`, `Last`, `Summary`, `PageSize`, `JumpTo`, `usePagination`, `getPaginationRange`) with custom hex `color`/`customColor`, optional `textColor`/`borderColor`, `style` CSS variable overrides, and reusable `PaginationCustomizer` component

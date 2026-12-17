@@ -57,6 +57,7 @@ export * from '../components/icon-button.props.js';
 export * from '../components/inset.props.js';
 export * from '../components/kbd.props.js';
 export * from '../components/link.props.js';
+export * from '../components/pagination.props.js';
 export * from '../components/popover.props.js';
 export * from '../components/progress.props.js';
 export * from '../components/quote.props.js';
