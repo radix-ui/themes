@@ -5,6 +5,7 @@ import AspectRatioPage from './aspect-ratio/page';
 import AvatarPage from './avatar/page';
 import BadgePage from './badge/page';
 import BlockquotePage from './blockquote/page';
+import BreadcrumbsPage from './breadcrumbs/page';
 import ButtonPage from './button/page';
 import CalloutPage from './callout/page';
 import CardPage from './card/page';
@@ -150,6 +151,8 @@ export default function Sink() {
         <TabNavPage />
         <Separator size="4" />
         <TabsPage />
+        <Separator size="4" />
+        <BreadcrumbsPage />
         <Separator size="4" />
         <PaginationPage />
         <Separator size="4" />

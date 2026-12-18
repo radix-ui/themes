@@ -36,6 +36,7 @@ export * from '../components/avatar.props.js';
 export * from '../components/badge.props.js';
 export * from '../components/blockquote.props.js';
 export * from '../components/box.props.js';
+export * from '../components/breadcrumbs.props.js';
 export * from '../components/button.props.js';
 export * from '../components/callout.props.js';
 export * from '../components/card.props.js';

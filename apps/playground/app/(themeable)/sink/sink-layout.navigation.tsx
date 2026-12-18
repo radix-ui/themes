@@ -26,6 +26,7 @@ const NAV_ITEMS = [
   { label: 'Avatar', href: 'avatar' },
   { label: 'Badge', href: 'badge' },
   { label: 'Blockquote', href: 'blockquote' },
+  { label: 'Breadcrumbs', href: 'breadcrumbs' },
   { label: 'Button', href: 'button' },
   { label: 'Callout', href: 'callout' },
   { label: 'Card', href: 'card' },

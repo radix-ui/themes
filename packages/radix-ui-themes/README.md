@@ -10,6 +10,28 @@
 
 For full documentation, visit [radix-ui.com/themes/docs](https://radix-ui.com/themes/docs).
 
+## Breadcrumbs & Customizer
+
+`@radix-ui/themes` exports `Breadcrumbs` (`Root`, `List`, `Item`, `Link`, `Separator`, `Ellipsis`) and `BreadcrumbsCustomizer`:
+
+```tsx
+import { Breadcrumbs, BreadcrumbsCustomizer } from '@radix-ui/themes';
+
+<Breadcrumbs.Root
+  variant="surface"
+  separator="chevron"
+  collapse={{ initial: 'middle', sm: 'none' }}
+  items={[
+    { label: 'Home', href: '/' },
+    { label: 'Library', href: '/library' },
+    { label: 'Navigation', href: '/library/navigation' },
+    { label: 'Breadcrumbs' },
+  ]}
+/>;
+```
+
+- [BREADCRUMBS.md](./src/components/BREADCRUMBS.md) & [Breadcrumbs Playground README](<../../apps/playground/app/(themeable)/sink/breadcrumbs/README.md>)
+
 ## Releases
 
 For changelog, visit [radix-ui.com/themes/docs/overview/releases](https://radix-ui.com/themes/docs/overview/releases).

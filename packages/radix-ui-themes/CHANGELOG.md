@@ -1178,3 +1178,5 @@ This update is all about tokens!
 - Isolate resets
 
 - Add responsive, customizable `Pagination` component (`Root`, `List`, `Item`, `Pages`, `Ellipsis`, `First`, `Previous`, `Next`, `Last`, `Summary`, `PageSize`, `JumpTo`, `usePagination`, `getPaginationRange`) with custom hex `color`/`customColor`, optional `textColor`/`borderColor`, `style` CSS variable overrides, and reusable `PaginationCustomizer` component
+
+- Add responsive, customizable `Breadcrumbs` component (`Root`, `List`, `Item`, `Link`, `Separator`, `Ellipsis`) with semantic `<nav>`/`<ol>` markup, responsive middle-item collapse & ellipsis menu/expand modes, custom separators, `asChild` links, `plain`/`soft`/`surface`/`outline`/`bar` variants, custom hex color support, and reusable `BreadcrumbsCustomizer` component
