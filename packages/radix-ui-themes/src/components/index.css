@@ -12,6 +12,7 @@
 @import './avatar.css';
 @import './badge.css';
 @import './blockquote.css';
+@import './breadcrumbs.css';
 @import './button.css';
 @import './callout.css';
 @import './card.css';
@@ -30,6 +31,7 @@
 @import './inset.css';
 @import './kbd.css';
 @import './link.css';
+@import './pagination.css';
 @import './popover.css';
 @import './progress.css';
 @import './quote.css';

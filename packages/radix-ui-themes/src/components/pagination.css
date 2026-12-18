@@ -1,0 +1,380 @@
+@import './_internal/base-button.css';
+
+.rt-PaginationRoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap, var(--space-2));
+  font-family: var(--default-font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-PaginationList {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pagination-list-gap, var(--space-1));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rt-PaginationAttached {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+
+.rt-PaginationListItem {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rt-PaginationButton {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+
+  &:where([data-active]) {
+    font-weight: var(--font-weight-medium);
+    z-index: 1;
+  }
+
+  &:where(:focus-visible) {
+    z-index: 2;
+  }
+
+  @media (hover: hover) {
+    &:where(:hover:not([data-disabled])) {
+      z-index: 1;
+    }
+  }
+
+  &:where(.rt-PaginationAttached *) {
+    border-radius: 0;
+  }
+
+  &:where(.rt-PaginationAttached .rt-PaginationListItem:not(:first-child) *) {
+    margin-inline-start: -1px;
+  }
+
+  &:where(.rt-PaginationAttached .rt-PaginationListItem:first-child *) {
+    border-start-start-radius: var(--pagination-item-radius, var(--pagination-attached-radius));
+    border-end-start-radius: var(--pagination-item-radius, var(--pagination-attached-radius));
+  }
+
+  &:where(.rt-PaginationAttached .rt-PaginationListItem:last-child *) {
+    border-start-end-radius: var(--pagination-item-radius, var(--pagination-attached-radius));
+    border-end-end-radius: var(--pagination-item-radius, var(--pagination-attached-radius));
+  }
+}
+
+.rt-PaginationIconButton {
+  width: var(--base-button-height);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.rt-PaginationEllipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--base-button-height);
+  height: var(--base-button-height);
+  color: var(--gray-a10);
+  user-select: none;
+  font-weight: var(--font-weight-medium);
+}
+
+.rt-PaginationCompactStatus {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+}
+
+.rt-PaginationCompactStatusText {
+  white-space: nowrap;
+}
+
+.rt-PaginationSummary {
+  white-space: nowrap;
+}
+
+.rt-PaginationControls {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rt-PaginationControlLabel {
+  white-space: nowrap;
+}
+
+.rt-PaginationJumpTo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rt-PaginationJumpToInput {
+  width: calc(56px * var(--scaling));
+  text-align: center;
+}
+
+/***************************************************************************************************
+ *                                                                                                 *
+ * SIZES                                                                                           *
+ *                                                                                                 *
+ ***************************************************************************************************/
+
+@breakpoints {
+  .rt-PaginationRoot {
+    &:where(.rt-r-size-1) {
+      --pagination-list-gap: var(--space-1);
+      --pagination-attached-radius: max(var(--radius-1), var(--radius-full));
+      --base-button-height: var(--space-5);
+      font-size: var(--font-size-1);
+    }
+    &:where(.rt-r-size-2) {
+      --pagination-list-gap: var(--space-1);
+      --pagination-attached-radius: max(var(--radius-2), var(--radius-full));
+      --base-button-height: var(--space-6);
+      font-size: var(--font-size-2);
+    }
+    &:where(.rt-r-size-3) {
+      --pagination-list-gap: var(--space-2);
+      --pagination-attached-radius: max(var(--radius-3), var(--radius-full));
+      --base-button-height: var(--space-7);
+      font-size: var(--font-size-3);
+    }
+    &:where(.rt-r-size-4) {
+      --pagination-list-gap: var(--space-2);
+      --pagination-attached-radius: max(var(--radius-4), var(--radius-full));
+      --base-button-height: var(--space-8);
+      font-size: var(--font-size-4);
+    }
+  }
+
+  .rt-PaginationButton {
+    &:where(.rt-r-size-1) {
+      min-width: var(--base-button-height);
+      font-size: var(--font-size-1);
+      line-height: var(--line-height-1);
+      letter-spacing: var(--letter-spacing-1);
+
+      &:where(:not(.rt-PaginationIconButton)) {
+        padding-left: var(--space-1);
+        padding-right: var(--space-1);
+      }
+      &:where(.rt-PaginationNavLabelButton) {
+        gap: var(--space-1);
+        padding-left: var(--space-2);
+        padding-right: var(--space-2);
+      }
+    }
+    &:where(.rt-r-size-2) {
+      min-width: var(--base-button-height);
+      font-size: var(--font-size-2);
+      line-height: var(--line-height-2);
+      letter-spacing: var(--letter-spacing-2);
+
+      &:where(:not(.rt-PaginationIconButton)) {
+        padding-left: var(--space-2);
+        padding-right: var(--space-2);
+      }
+      &:where(.rt-PaginationNavLabelButton) {
+        gap: var(--space-1);
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
+      }
+    }
+    &:where(.rt-r-size-3) {
+      min-width: var(--base-button-height);
+      font-size: var(--font-size-3);
+      line-height: var(--line-height-3);
+      letter-spacing: var(--letter-spacing-3);
+
+      &:where(:not(.rt-PaginationIconButton)) {
+        padding-left: var(--space-2);
+        padding-right: var(--space-2);
+      }
+      &:where(.rt-PaginationNavLabelButton) {
+        gap: var(--space-2);
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
+      }
+    }
+    &:where(.rt-r-size-4) {
+      min-width: var(--base-button-height);
+      font-size: var(--font-size-4);
+      line-height: var(--line-height-4);
+      letter-spacing: var(--letter-spacing-4);
+
+      &:where(:not(.rt-PaginationIconButton)) {
+        padding-left: var(--space-3);
+        padding-right: var(--space-3);
+      }
+      &:where(.rt-PaginationNavLabelButton) {
+        gap: var(--space-2);
+        padding-left: var(--space-4);
+        padding-right: var(--space-4);
+      }
+    }
+  }
+}
+
+/***************************************************************************************************
+ *                                                                                                 *
+ * RESPONSIVE LAYOUT MODES                                                                         *
+ *                                                                                                 *
+ ***************************************************************************************************/
+
+@breakpoints {
+  .rt-PaginationRoot {
+    &:where(.rt-r-layout-compact) {
+      & :where(.rt-PaginationPageItem, .rt-PaginationEllipsisItem) {
+        display: none;
+      }
+      & :where(.rt-PaginationCompactStatus) {
+        display: inline-flex;
+      }
+    }
+    &:where(.rt-r-layout-full) {
+      & :where(.rt-PaginationPageItem, .rt-PaginationEllipsisItem) {
+        display: inline-flex;
+      }
+      & :where(.rt-PaginationCompactStatus) {
+        display: none;
+      }
+    }
+  }
+}
+
+/* Automatic coarse-pointer target comfort */
+@media (pointer: coarse) {
+  .rt-PaginationButton:where(.rt-r-size-1) {
+    min-width: max(var(--base-button-height), 28px);
+    min-height: 28px;
+  }
+}
+
+/***************************************************************************************************
+ *                                                                                                 *
+ * CUSTOM HEX COLORS (BACKGROUND, TEXT, BORDER)                                                    *
+ *                                                                                                 *
+ ***************************************************************************************************/
+
+.rt-PaginationButton {
+  &:where([data-custom-color].rt-variant-solid:not([data-disabled])) {
+    background-color: var(--pagination-custom-color);
+    color: var(--pagination-text-color, var(--pagination-auto-contrast, #ffffff));
+
+    @media (hover: hover) {
+      &:where(:hover) {
+        background-color: color-mix(in srgb, var(--pagination-custom-color) 88%, black);
+      }
+    }
+  }
+
+  &:where([data-custom-color].rt-variant-classic:not([data-disabled])) {
+    background-color: var(--pagination-custom-color);
+    background-image: linear-gradient(to bottom, transparent 50%, var(--black-a3));
+    color: var(--pagination-text-color, var(--pagination-auto-contrast, #ffffff));
+    box-shadow:
+      var(--base-button-classic-box-shadow-top),
+      inset 0 0 0 1px var(--pagination-custom-color),
+      var(--base-button-classic-box-shadow-bottom);
+
+    &::after {
+      background-color: var(--pagination-custom-color);
+    }
+
+    @media (hover: hover) {
+      &:where(:hover)::after {
+        background-color: color-mix(in srgb, var(--pagination-custom-color) 90%, black);
+      }
+    }
+  }
+
+  &:where([data-custom-color].rt-variant-soft:not([data-disabled])) {
+    background-color: color-mix(in srgb, var(--pagination-custom-color) 16%, transparent);
+    color: var(--pagination-text-color, var(--pagination-custom-color));
+
+    @media (hover: hover) {
+      &:where(:hover) {
+        background-color: color-mix(in srgb, var(--pagination-custom-color) 24%, transparent);
+      }
+    }
+  }
+
+  &:where([data-custom-color].rt-variant-surface:not([data-disabled])) {
+    background-color: color-mix(in srgb, var(--pagination-custom-color) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pagination-custom-color) 40%, transparent);
+    color: var(--pagination-text-color, var(--pagination-custom-color));
+
+    @media (hover: hover) {
+      &:where(:hover) {
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pagination-custom-color) 65%, transparent);
+      }
+    }
+  }
+
+  &:where([data-custom-color].rt-variant-outline:not([data-disabled])) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pagination-custom-color) 65%, transparent);
+    color: var(--pagination-text-color, var(--pagination-custom-color));
+
+    @media (hover: hover) {
+      &:where(:hover) {
+        background-color: color-mix(in srgb, var(--pagination-custom-color) 10%, transparent);
+      }
+    }
+  }
+
+  &:where([data-custom-color].rt-variant-ghost:not([data-disabled])) {
+    color: var(--pagination-text-color, var(--pagination-custom-color));
+
+    @media (hover: hover) {
+      &:where(:hover) {
+        background-color: color-mix(in srgb, var(--pagination-custom-color) 14%, transparent);
+      }
+    }
+  }
+
+  &:where([data-custom-text-color]:not([data-disabled])) {
+    color: var(--pagination-text-color);
+  }
+
+  &:where([data-custom-border-color]:not([data-disabled])) {
+    box-shadow: inset 0 0 0 1px var(--pagination-border-color);
+  }
+}
+
+.rt-PaginationSelectTrigger {
+  &:where([data-custom-text-color]:not([data-disabled])) {
+    color: var(--pagination-text-color);
+  }
+
+  &:where([data-custom-border-color]:not([data-disabled])) {
+    box-shadow: inset 0 0 0 1px var(--pagination-border-color);
+  }
+}
+
+.rt-PaginationJumpToInput {
+  &:where([data-custom-text-color]) {
+    color: var(--pagination-text-color);
+  }
+
+  &:where([data-custom-border-color]) {
+    box-shadow: inset 0 0 0 1px var(--pagination-border-color);
+  }
+}
+
+.rt-PaginationCustomizerColorInput {
+  width: calc(32px * var(--scaling));
+  height: calc(32px * var(--scaling));
+  padding: 2px;
+  border: 1px solid var(--gray-a6);
+  border-radius: var(--radius-2);
+  background-color: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}

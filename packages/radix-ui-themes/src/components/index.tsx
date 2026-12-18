@@ -5,6 +5,14 @@ export { Avatar, type AvatarProps } from './avatar.js';
 export { Badge, type BadgeProps } from './badge.js';
 export { Blockquote, type BlockquoteProps } from './blockquote.js';
 export { Box, type BoxProps } from './box.js';
+export * as Breadcrumbs from './breadcrumbs.js';
+export {
+  BreadcrumbsCustomizer,
+  type BreadcrumbsCustomizerConfig,
+  type BreadcrumbsCustomizerProps,
+  defaultBreadcrumbsCustomizerConfig,
+  configToBreadcrumbsProps,
+} from './breadcrumbs-customizer.js';
 export { Button, type ButtonProps } from './button.js';
 export * as Callout from './callout.js';
 export { Card, type CardProps } from './card.js';
@@ -33,6 +41,14 @@ export {
 export { Inset, type InsetProps } from './inset.js';
 export { Kbd, type KbdProps } from './kbd.js';
 export { Link, type LinkProps } from './link.js';
+export * as Pagination from './pagination.js';
+export {
+  PaginationCustomizer,
+  type PaginationCustomizerConfig,
+  type PaginationCustomizerProps,
+  defaultCustomizerConfig,
+  configToPaginationProps,
+} from './pagination-customizer.js';
 export * as Popover from './popover.js';
 export { Portal, type PortalProps } from './portal.js';
 export { Progress, type ProgressProps } from './progress.js';
