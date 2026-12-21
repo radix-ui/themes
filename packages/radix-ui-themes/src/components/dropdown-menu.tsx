@@ -35,7 +35,23 @@ interface DropdownMenuTriggerProps extends ComponentPropsWithout<
 > {}
 const DropdownMenuTrigger = React.forwardRef<DropdownMenuTriggerElement, DropdownMenuTriggerProps>(
   ({ children, ...props }, forwardedRef) => (
-    <DropdownMenuPrimitive.Trigger {...props} ref={forwardedRef} asChild>
+    <DropdownMenuPrimitive.Trigger
+      {...props}
+      ref={forwardedRef}
+      asChild
+      onMouseDown={(event) => {
+        props.onMouseDown?.(event);
+        // iOS Safari can send a mouse down after the opening pointer down.
+        // Keep it from moving focus back to a containing Popover.
+        if (
+          event.button === 0 &&
+          !event.ctrlKey &&
+          event.currentTarget.getAttribute('aria-expanded') === 'true'
+        ) {
+          event.preventDefault();
+        }
+      }}
+    >
       {requireReactElement(children)}
     </DropdownMenuPrimitive.Trigger>
   ),
